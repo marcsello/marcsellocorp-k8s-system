@@ -14,7 +14,7 @@ spec:
         valueFiles:
         - $values/cert-manager/values.yaml
     - repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
-      targetRevision: HEAD
+      targetRevision: new-wave
       path: cert-manager
   destination:
     name: in-cluster
