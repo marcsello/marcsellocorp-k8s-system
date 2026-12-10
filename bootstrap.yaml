@@ -2,12 +2,33 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
   name: system
   namespace: argocd
 spec:
+  description: System components from marcsellocorp-k8s-system
   clusterResourceWhitelist:
-  - group: '*'
+  - group: ""
     kind: Namespace
+  - group: ""
+    kind: PersistentVolume
+  - group: storage.k8s.io
+    kind: StorageClass
+  - group: rbac.authorization.k8s.io
+    kind: ClusterRoleBinding
+  - group: rbac.authorization.k8s.io
+    kind: ClusterRole
+  - group: apiextensions.k8s.io
+    kind: CustomResourceDefinition
+  - group: admissionregistration.k8s.io
+    kind: MutatingWebhookConfiguration
+  - group: admissionregistration.k8s.io
+    kind: ValidatingWebhookConfiguration
+  - group: apiregistration.k8s.io
+    kind: APIService
+  - group: networking.k8s.io
+    kind: IngressClass
   destinations:
   - name: in-cluster
     namespace: '*'
@@ -16,7 +37,16 @@ spec:
   - group: '*'
     kind: '*'
   sourceRepos:
-  - '*'
+  # the main source
+  - "https://github.com/marcsello/marcsellocorp-k8s-system.git"
+  # helm repos referenced by the above
+  # Can be updated via `grep -r repoURL | grep -v 'marcsellocorp-k8s-system.git' |awk '{print $NF}' | sort | uniq`
+  - "https://bitnami.github.io/sealed-secrets"
+  - "https://kubernetes-sigs.github.io/metrics-server/"
+  - "https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner"
+  - "https://traefik.github.io/charts"
+  - "oci://quay.io/jetstack/charts/cert-manager"
+
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
