@@ -10,6 +10,7 @@ spec:
   sources:
     - repoURL: oci://quay.io/jetstack/charts/cert-manager
       chart: cert-manager
+      targetRevision: "1.21.3" # https://quay.io/repository/jetstack/charts/cert-manager?tab=tags&tag=latest
       helm:
         valueFiles:
         - $values/cert-manager/values.yaml

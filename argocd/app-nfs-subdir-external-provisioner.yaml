@@ -10,6 +10,7 @@ spec:
   sources:
     - repoURL: https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner
       chart: nfs-subdir-external-provisioner
+      targetRevision: "4.0.18" # https://github.com/kubernetes-sigs/nfs-subdir-external-provisioner/releases or https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/index.yaml
       helm:
         valueFiles:
         - $values/nfs-subdir-external-provisioner/values.yaml

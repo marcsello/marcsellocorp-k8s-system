@@ -10,6 +10,7 @@ spec:
   sources:
     - repoURL: https://traefik.github.io/charts
       chart: traefik
+      targetRevision: "43.1.0" # https://github.com/traefik/traefik-helm-chart/releases or https://traefik.github.io/charts/index.yaml
       helm:
         valueFiles:
         - $values/traefik/values.yaml

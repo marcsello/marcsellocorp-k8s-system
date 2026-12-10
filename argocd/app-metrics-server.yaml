@@ -10,6 +10,7 @@ spec:
   sources:
     - repoURL: https://kubernetes-sigs.github.io/metrics-server/
       chart: metrics-server
+      targetRevision: "3.14.0" # https://github.com/kubernetes-sigs/metrics-server/releases or https://kubernetes-sigs.github.io/metrics-server/index.yaml
       helm:
         valueFiles:
         - $values/metrics-server/values.yaml
