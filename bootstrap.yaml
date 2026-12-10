@@ -1,0 +1,36 @@
+# Apply this file manually to bootstrap the marcsellocorp-k8s-system applications
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: system
+  namespace: argocd
+spec:
+  clusterResourceWhitelist:
+  - group: '*'
+    kind: Namespace
+  destinations:
+  - name: in-cluster
+    namespace: '*'
+    server: https://kubernetes.default.svc
+  namespaceResourceWhitelist:
+  - group: '*'
+    kind: '*'
+  sourceRepos:
+  - '*'
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: marcsellocorp-k8s-system
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: system
+  sources:
+    - repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
+      targetRevision: HEAD
+      path: argocd
+  destination:
+    name: in-cluster
+    namespace: argocd

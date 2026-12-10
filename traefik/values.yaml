@@ -1,0 +1,25 @@
+deployment:
+  revisionHistoryLimit: 3
+
+ingressClass:
+  enabled: true
+  isDefaultClass: true
+  name: "traefik"
+
+providers:
+  kubernetesCRD:
+    enabled: true
+    ingressClass: "traefik"
+    nativeLBByDefault: false
+
+  kubernetesIngress:
+    enabled: true
+    ingressClass: "traefik"
+
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+
+service:
+  spec:
+    type: NodePort

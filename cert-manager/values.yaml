@@ -1,15 +1,16 @@
-installCRDs: true
+crds:
+  enabled: true
+  keep: true
+
 prometheus:
   enabled: false
 
-
 volumes:
-  - name: ca-pemstore
-    configMap:
-       name: ca-pemstore
+  - name: internal-ca-cert
+    hostPath:
+       path: /usr/local/share/ca-certificates/local.crt
 
 volumeMounts:
-  - name: ca-pemstore
+  - name: internal-ca-cert
     mountPath: /etc/ssl/certs/internal-ca.pem
-    subPath: internal-ca.pem
     readOnly: true

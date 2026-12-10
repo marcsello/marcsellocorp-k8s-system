@@ -1,4 +1,0 @@
-install bitnami sealed secrets plugin:
-https://github.com/bitnami-labs/sealed-secrets
-
-https://github.com/bitnami-labs/sealed-secrets/releases/download/v0.23.0/controller.yaml

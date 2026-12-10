@@ -13,9 +13,9 @@ metadata:
     nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
     cert-manager.io/revision-history-limit: "2"
 spec:
-  ingressClassName: "nginx"
+  ingressClassName: "traefik"
   rules:
-  - host: argocd.k8s.marcsello.com
+  - host: argocd.system.k8s.marcsello.com
     http:
       paths:
       - path: /
@@ -27,5 +27,5 @@ spec:
               name: https
   tls:
   - hosts:
-    - argocd.k8s.marcsello.com
+    - argocd.system.k8s.marcsello.com
     secretName: argocd-secret # do not change, this is provided by Argo CD
