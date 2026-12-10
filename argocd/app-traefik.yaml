@@ -13,7 +13,11 @@ spec:
       targetRevision: "43.1.0" # https://github.com/traefik/traefik-helm-chart/releases or https://traefik.github.io/charts/index.yaml
       helm:
         valueFiles:
-        - $values/traefik/values.yaml
+        - $values/values.yaml
+    - ref: values
+      repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
+      path: "traefik"
+      targetRevision: new-wave
   destination:
     name: in-cluster
     namespace: traefik

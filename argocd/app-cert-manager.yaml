@@ -13,10 +13,14 @@ spec:
       targetRevision: "1.21.3" # https://quay.io/repository/jetstack/charts/cert-manager?tab=tags&tag=latest
       helm:
         valueFiles:
-        - $values/cert-manager/values.yaml
+        - $values/values.yaml
     - repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
       targetRevision: new-wave
       path: cert-manager
+    - ref: values
+      repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
+      path: "cert-manager"
+      targetRevision: new-wave
   destination:
     name: in-cluster
     namespace: cert-manager
