@@ -13,10 +13,10 @@ spec:
       targetRevision: "3.14.0" # https://github.com/kubernetes-sigs/metrics-server/releases or https://kubernetes-sigs.github.io/metrics-server/index.yaml
       helm:
         valueFiles:
-        - $values/values.yaml
+        - $values/metrics-server/values.yaml
     - ref: values
+      # path does not seem to work here
       repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
-      path: "metrics-server"
       targetRevision: new-wave
   destination:
     name: in-cluster

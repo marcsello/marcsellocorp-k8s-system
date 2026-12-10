@@ -13,10 +13,10 @@ spec:
       targetRevision: "4.0.18" # https://github.com/kubernetes-sigs/nfs-subdir-external-provisioner/releases or https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/index.yaml
       helm:
         valueFiles:
-        - $values/values.yaml
+        - $values/nfs-subdir-external-provisioner/values.yaml
     - ref: values
+      # path does not seem to work here
       repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
-      path: "nfs-subdir-external-provisioner"
       targetRevision: new-wave
   destination:
     name: in-cluster
