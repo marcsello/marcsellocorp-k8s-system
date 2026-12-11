@@ -11,6 +11,7 @@ providers:
     enabled: true
     ingressClass: "traefik"
     nativeLBByDefault: false
+    safeNaming: true
 
   kubernetesIngress:
     enabled: true
@@ -19,6 +20,7 @@ providers:
 global:
   checkNewVersion: false
   sendAnonymousUsage: false
+  aliasHeadersStrategy: reject
 
 ports:
   web:
@@ -28,6 +30,7 @@ ports:
         - fd01:100::1
         - 192.168.100.2
         - fd01:100::2
+        - "10.69.0.0/16" # pod cidr
   websecure:
     proxyProtocol:
       trustedIPs:
@@ -35,6 +38,7 @@ ports:
         - "fd01:100::1"
         - "192.168.100.2"
         - "fd01:100::2"
+        - "10.69.0.0/16" # pod cidr
 
 service:
   spec:
