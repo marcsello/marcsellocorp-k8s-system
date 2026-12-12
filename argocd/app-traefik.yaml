@@ -14,6 +14,9 @@ spec:
       helm:
         valueFiles:
         - $values/traefik/values.yaml
+    - repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
+      targetRevision: new-wave
+      path: traefik/argocd-ingress
     - ref: values
       # path does not seem to work here
       repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git

@@ -13,6 +13,8 @@ spec:
     kind: Namespace
   - group: ""
     kind: PersistentVolume
+  - group: ""
+    kind: Service
   - group: storage.k8s.io
     kind: StorageClass
   - group: rbac.authorization.k8s.io
@@ -29,8 +31,13 @@ spec:
     kind: APIService
   - group: networking.k8s.io
     kind: IngressClass
+    # CRDs
+  - group: argoproj.io # Interestingly, this is not necessary
+    kind: Application
   - group: cert-manager.io
     kind: ClusterIssuer
+  - group: traefik.io
+    kind: ServersTransport
   destinations:
   - name: in-cluster
     namespace: '*'

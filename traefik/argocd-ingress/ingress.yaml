@@ -16,10 +16,10 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: argocd-server
+            name: argocd-server-alternate
             port:
               name: https
   tls:
   - hosts:
     - argocd.system.k8s.marcsello.com
-    secretName: argocd-secret # do not change, this is provided by Argo CD (btw this might make cert-manager overwrite the original cert lol)
+    secretName: argocd-external-tls-secret

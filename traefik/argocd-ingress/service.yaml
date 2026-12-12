@@ -1,0 +1,32 @@
+# Argocd uses it's own self-signed certificate by default
+# If we want Traefik to accept that, we must configure the service resource
+# But the service resource is deployed by argocd itself
+# So we deploy an alternate service instead...
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: argocd-server-transport
+  namespace: argocd
+spec:
+  insecureSkipVerify: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: argocd-server-alternate
+  namespace: argocd
+  annotations:
+    traefik.ingress.kubernetes.io/service.serverstransport: "argocd-argocd-server-transport@kubernetescrd"
+spec:
+  type: ClusterIP
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+    - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 8080
+  selector:
+    app.kubernetes.io/name: argocd-server
