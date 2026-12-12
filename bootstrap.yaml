@@ -39,8 +39,12 @@ spec:
   - group: traefik.io
     kind: ServersTransport
   destinations:
+    # Not a fan, but there isn't a nicer way to list allowed namespaces only
   - name: in-cluster
-    namespace: '*'
+    namespace: 'argocd'
+    server: https://kubernetes.default.svc
+  - name: in-cluster
+    namespace: 'sys-*'
     server: https://kubernetes.default.svc
   namespaceResourceWhitelist:
   - group: '*'

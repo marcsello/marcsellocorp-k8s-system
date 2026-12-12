@@ -23,7 +23,7 @@ spec:
       targetRevision: new-wave
   destination:
     name: in-cluster
-    namespace: cert-manager
+    namespace: sys-cert-manager
   syncPolicy:
     syncOptions:
     - CreateNamespace=true

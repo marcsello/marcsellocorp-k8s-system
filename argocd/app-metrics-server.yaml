@@ -20,7 +20,7 @@ spec:
       targetRevision: new-wave
   destination:
     name: in-cluster
-    namespace: metrics-server
+    namespace: sys-metrics-server
   syncPolicy:
     syncOptions:
     - CreateNamespace=true

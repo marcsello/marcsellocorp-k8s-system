@@ -20,7 +20,7 @@ spec:
       targetRevision: new-wave
   destination:
     name: in-cluster
-    namespace: nfs-provisioner
+    namespace: sys-nfs-provisioner
   syncPolicy:
     syncOptions:
     - CreateNamespace=true
