@@ -6,7 +6,7 @@ apiVersion: traefik.io/v1alpha1
 kind: ServersTransport
 metadata:
   name: argocd-server-transport
-  namespace: argocd
+  namespace: sys-argocd
 spec:
   insecureSkipVerify: true
 ---
@@ -14,7 +14,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: argocd-server-alternate
-  namespace: argocd
+  namespace: sys-argocd
   annotations:
     traefik.ingress.kubernetes.io/service.serverstransport: "argocd_argocd-server-transport@kubernetescrd"
 spec:

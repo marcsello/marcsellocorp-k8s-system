@@ -5,7 +5,7 @@ metadata:
   finalizers:
   - resources-finalizer.argocd.argoproj.io
   name: system
-  namespace: argocd
+  namespace: sys-argocd
 spec:
   description: System components from marcsellocorp-k8s-system
   clusterResourceWhitelist:
@@ -39,10 +39,7 @@ spec:
   - group: traefik.io
     kind: ServersTransport
   destinations:
-    # Not a fan, but there isn't a nicer way to list allowed namespaces only
-  - name: in-cluster
-    namespace: 'argocd'
-    server: https://kubernetes.default.svc
+  # Not a fan, but there isn't a nicer way to list allowed namespaces only
   - name: in-cluster
     namespace: 'sys-*'
     server: https://kubernetes.default.svc
@@ -65,7 +62,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: marcsellocorp-k8s-system
-  namespace: argocd
+  namespace: sys-argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
@@ -76,4 +73,4 @@ spec:
       path: argocd
   destination:
     name: in-cluster
-    namespace: argocd
+    namespace: sys-argocd

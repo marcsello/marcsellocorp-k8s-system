@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: argocd-server-ingress
-  namespace: argocd
+  namespace: sys-argocd
   annotations:
     cert-manager.io/cluster-issuer: "letsencrypt"
     cert-manager.io/revision-history-limit: "2"

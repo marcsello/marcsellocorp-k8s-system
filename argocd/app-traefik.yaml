@@ -2,7 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: traefik
-  namespace: argocd
+  namespace: sys-argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:

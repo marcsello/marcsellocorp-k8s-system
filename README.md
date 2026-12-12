@@ -4,10 +4,29 @@
 
 ### Step 0: Prerequisites
 
-1. Have a minimal working cluster with just the networking plugin configured (`marcsellocorp-infra`'s `kubernetes` role does basically that.)
-2. Install ArgoCD
+Have a minimal working cluster with just the networking plugin configured (`marcsellocorp-infra`'s `kubernetes` role does basically that.). And have kubectl access to the cluster.
+
+### Step 1: Install ArgoCD
+
+**IMPORTANT:** This is a modified example based on <https://argo-cd.readthedocs.io/en/stable/getting_started/>
+
+**NOTE:** I moved argocd to an alternate namespace `sys-argocd` instead of the canonical `argocd` one. I may regret this decision later on.
+
+Install argocd to the `sys-argocd` namespace:
+
+```shell
+kubectl create namespace sys-argocd
+kubectl apply -n sys-argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+
+kubectl patch ClusterRoleBinding argocd-application-controller -p ''
+kubectl patch ClusterRoleBinding argocd-applicationset-controller -p ''
+kubectl patch ClusterRoleBinding argocd-server -p ''
+```
+
 3. Set up argocd CLI (At this point using port-forward for API access is probably the best option)
 4. Change the default admin password!
+
+kubectl port-forward svc/argocd-server -n argocd 8080:443
 
 ### Step 1: Bootstrap
 
