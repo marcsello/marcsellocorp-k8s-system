@@ -1,5 +1,7 @@
 # Marcsello Corp. k8s System
 
+This is the certified Marcsello Corp k8s system delivered via ArgoCD. This repo contains only the system components. All components here are delivered trough Helm charts, with some values and sometimes extra resources. An ingress for ArgoCD is configured as well.
+
 ## Setup
 
 ### Step 0: Prerequisites
@@ -73,3 +75,5 @@ The Traefik app is deployed using node port. Set that on the load-balancer if ne
 ---
 
 After that's done, you should have a k8s cluster with all the Marcsello Corp.(r) system components deployed, and ready to accept applications.
+
+For bonus street cred, configure GitHub webhooks: <https://argo-cd.readthedocs.io/en/stable/operator-manual/webhook/>
