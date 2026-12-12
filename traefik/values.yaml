@@ -16,6 +16,13 @@ providers:
   kubernetesIngress:
     enabled: true
     ingressClass: "traefik"
+    ingressEndpoint:
+      # If we don't define this, Traefik would attempt to get it from the NodePort and it would fail.
+      # There are various alternatives to this but I did not like those:
+      # - setting the IP: we expose our services on dual-stack and that only allows setting a single ip
+      # - using reportNodeInternalIPs: that would set a lot of IPs in the field, and all would be useless
+      # The value set here is actually true, because *.k8s.marcsello.com is actually a CNAME to luna.marcsello.com
+      hostname: "luna.marcsello.com"
 
 global:
   checkNewVersion: false
