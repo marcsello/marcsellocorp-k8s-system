@@ -16,6 +16,8 @@ providers:
   kubernetesIngress:
     enabled: true
     ingressClass: "traefik"
+    publishedService:
+      enabled: false # otherwise the below will be ignored
     ingressEndpoint:
       # If we don't define this, Traefik would attempt to get it from the NodePort and it would fail.
       # There are various alternatives to this but I did not like those:

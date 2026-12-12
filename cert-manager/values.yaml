@@ -5,6 +5,11 @@ crds:
 prometheus:
   enabled: false
 
+ingressShim:
+  defaultIssuerName: "letsencrypt"
+  defaultIssuerKind: ClusterIssuer
+  defaultIssuerGroup: cert-manager.io
+
 volumes:
   - name: internal-ca-cert
     hostPath:

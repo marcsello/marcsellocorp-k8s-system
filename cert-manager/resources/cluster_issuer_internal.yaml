@@ -11,4 +11,4 @@ spec:
     solvers:
     - http01:
         ingress:
-          class: traefik-internal # TODO
+          ingressClassName: traefik-internal # TODO

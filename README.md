@@ -62,6 +62,10 @@ Lastly, sync all applications in the `system` project.
 argocd app sync --project=system
 ```
 
+**NOTE:** Sync might fail for the first time because it's doing a lot of things that depend on each-other without waiting for all components to start up properly, but after the second or third try it should go trough.
+
+**NOTE:** Traefik may stuck in progressing mode, until you complete the last extra step below.
+
 ### Extra step: Update node ports
 
 The Traefik app is deployed using node port. Set that on the load-balancer if needed.
