@@ -11,6 +11,7 @@ spec:
     solvers:
     - http01:
         ingress:
+          serviceType: ClusterIP
           ingressClassName: traefik
           ingressTemplate:
             metadata:
