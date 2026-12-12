@@ -15,12 +15,12 @@ spec:
         valueFiles:
         - $values/traefik/values.yaml
     - repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
-      targetRevision: new-wave
+      targetRevision: HEAD
       path: traefik/argocd-ingress
     - ref: values
       # path does not seem to work here
       repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
-      targetRevision: new-wave
+      targetRevision: HEAD
   destination:
     name: in-cluster
     namespace: sys-traefik # this is just a hint, argocd-ingress will still be deployed in the argocd namespace

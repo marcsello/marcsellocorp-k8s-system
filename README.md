@@ -14,7 +14,7 @@
 First bootstrap the `system` project and the application that will deploy the other system applications.
 
 ```shell
-kubectl apply -f https://raw.githubusercontent.com/marcsello/marcsellocorp-k8s-system/refs/heads/new-wave/bootstrap.yaml
+kubectl apply -f https://raw.githubusercontent.com/marcsello/marcsellocorp-k8s-system/refs/heads/main/bootstrap.yaml
 ```
 
 ### Step 2: Sync main application

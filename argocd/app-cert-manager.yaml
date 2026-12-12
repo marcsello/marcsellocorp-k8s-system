@@ -15,12 +15,12 @@ spec:
         valueFiles:
         - $values/cert-manager/values.yaml
     - repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
-      targetRevision: new-wave
+      targetRevision: HEAD
       path: cert-manager/resources
     - ref: values
       # path does not seem to work here
       repoURL: https://github.com/marcsello/marcsellocorp-k8s-system.git
-      targetRevision: new-wave
+      targetRevision: HEAD
   destination:
     name: in-cluster
     namespace: sys-cert-manager
