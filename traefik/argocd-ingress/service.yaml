@@ -16,7 +16,7 @@ metadata:
   name: argocd-server-alternate
   namespace: argocd
   annotations:
-    traefik.ingress.kubernetes.io/service.serverstransport: "argocd-argocd-server-transport@kubernetescrd"
+    traefik.ingress.kubernetes.io/service.serverstransport: "argocd_argocd-server-transport@kubernetescrd"
 spec:
   type: ClusterIP
   internalTrafficPolicy: Cluster

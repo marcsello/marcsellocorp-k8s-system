@@ -41,6 +41,7 @@ ports:
         # pod cidr
         - "10.69.0.0/16"
   websecure:
+    asDefault: true
     proxyProtocol:
       trustedIPs:
         # load balancers
