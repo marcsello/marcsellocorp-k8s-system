@@ -32,8 +32,6 @@ spec:
   - group: networking.k8s.io
     kind: IngressClass
     # CRDs
-  - group: argoproj.io # Interestingly, this is not necessary
-    kind: Application
   - group: cert-manager.io
     kind: ClusterIssuer
   - group: traefik.io
